@@ -1,0 +1,23 @@
+# Render Blueprint — 一键部署配置
+# 使用方式: 在 Render 仪表盘选择 "Blueprint" 连接此仓库即可
+
+services:
+  - type: web
+    name: ai-api-proxy
+    env: node
+    region: singapore  # 新加坡节点，对亚洲延迟较低
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PROXY_AUTH_TOKEN
+        sync: false  # 部署时手动输入
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false

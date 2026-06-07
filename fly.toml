@@ -1,0 +1,23 @@
+# fly.toml — AI API Proxy 部署配置
+# 首次部署: fly launch --no-deploy  然后 fly secrets set 设置密钥
+
+app = "ai-api-proxy"
+
+primary_region = "hkg"  # 香港节点，对中国大陆延迟较低
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+  max_machines_running = 1
+  processes = ["app"]
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 256
